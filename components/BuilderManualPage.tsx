@@ -11,21 +11,27 @@ interface ManualPageProps {
   onBackToHome?: () => void;
 }
 
-export default function BuilderManualPage({ pageData, totalPages, onBackToHome }: ManualPageProps) {
+export default function BuilderManualPage({
+  pageData,
+  totalPages,
+  onBackToHome,
+}: ManualPageProps) {
   const router = useRouter();
+  const maxPages = Math.min(totalPages || 40, 40);
+  const currentPage = pageData?.pageNumber || 1;
+
   const [answers, setAnswers] = useState<Record<string, any>>({});
   const [savedStatus, setSavedStatus] = useState(false);
-  const [pageInput, setPageInput] = useState<string>(String(pageData.pageNumber || 1));
+  const [pageInput, setPageInput] = useState<string>(String(currentPage));
 
-  const storageKey = `built_in_3_page_${pageData.pageNumber || 1}`;
+  const storageKey = `built_in_3_page_${currentPage}`;
 
-  // Load saved answers from localStorage on mount
   useEffect(() => {
     const saved = localStorage.getItem(storageKey);
     if (saved) {
       try {
         setAnswers(JSON.parse(saved));
-      } catch (e) {
+      } catch {
         setAnswers({});
       }
     } else {
@@ -33,12 +39,10 @@ export default function BuilderManualPage({ pageData, totalPages, onBackToHome }
     }
   }, [storageKey]);
 
-  // Keep input synced when navigating between pages
   useEffect(() => {
-    setPageInput(String(pageData.pageNumber || 1));
-  }, [pageData.pageNumber]);
+    setPageInput(String(currentPage));
+  }, [currentPage]);
 
-  // Save answers to localStorage whenever the user interacts with inputs or checkboxes
   const handleInputChange = (fieldId: string, value: any) => {
     const updated = { ...answers, [fieldId]: value };
     setAnswers(updated);
@@ -49,9 +53,9 @@ export default function BuilderManualPage({ pageData, totalPages, onBackToHome }
   };
 
   const navigateToPage = (num: number) => {
-    const clamped = Math.max(1, Math.min(totalPages, num));
+    const clamped = Math.max(1, Math.min(maxPages, num));
     setPageInput(String(clamped));
-    if (clamped !== pageData.pageNumber) {
+    if (clamped !== currentPage) {
       router.push(`/manual/${clamped}`);
     }
   };
@@ -62,13 +66,11 @@ export default function BuilderManualPage({ pageData, totalPages, onBackToHome }
     if (!isNaN(parsed)) {
       navigateToPage(parsed);
     } else {
-      setPageInput(String(pageData.pageNumber || 1));
+      setPageInput(String(currentPage));
     }
   };
 
-  // Go back to the website: use the parent's callback when embedded,
-  // otherwise route to the home page (e.g. on /manual/[page] routes).
-  const handleBackToHome = () => {
+  const handleGoToWebsite = () => {
     if (onBackToHome) {
       onBackToHome();
     } else {
@@ -77,7 +79,7 @@ export default function BuilderManualPage({ pageData, totalPages, onBackToHome }
   };
 
   // --- DEDICATED COVER LAYOUT FOR PAGE 1 ---
-  if (pageData.pageNumber === 1) {
+  if (currentPage === 1) {
     return (
       <div className="min-h-screen bg-black text-neutral-100 flex flex-col justify-between selection:bg-[#a3e635] selection:text-black">
         <header className="border-b border-[#a3e635]/40 bg-black/95 backdrop-blur sticky top-0 z-10">
@@ -89,19 +91,20 @@ export default function BuilderManualPage({ pageData, totalPages, onBackToHome }
             <div className="flex items-center gap-3">
               <button
                 type="button"
-                onClick={handleBackToHome}
+                onClick={handleGoToWebsite}
                 className="flex items-center gap-1.5 text-xs text-[#a3e635] hover:text-[#bef264] font-semibold px-3 py-1.5 rounded-lg bg-zinc-950 border border-[#a3e635]/40 transition cursor-pointer"
               >
                 <Home className="w-3.5 h-3.5" /> Home
               </button>
+
               <form
                 onSubmit={handlePageSubmit}
                 className="flex items-center gap-1 bg-zinc-950 border border-[#a3e635]/40 rounded-lg px-2 py-1 focus-within:border-[#a3e635] transition"
               >
                 <button
                   type="button"
-                  onClick={() => navigateToPage(pageData.pageNumber - 1)}
-                  disabled={pageData.pageNumber <= 1}
+                  onClick={() => navigateToPage(currentPage - 1)}
+                  disabled={currentPage <= 1}
                   aria-label="Previous page"
                   className="p-0.5 text-neutral-400 hover:text-[#a3e635] disabled:opacity-30 disabled:hover:text-neutral-400 transition"
                 >
@@ -112,19 +115,19 @@ export default function BuilderManualPage({ pageData, totalPages, onBackToHome }
                 <input
                   type="number"
                   min={1}
-                  max={totalPages}
+                  max={maxPages}
                   value={pageInput}
                   onChange={(e) => setPageInput(e.target.value)}
-                  onBlur={() => setPageInput(String(pageData.pageNumber || 1))}
+                  onBlur={handlePageSubmit}
                   aria-label="Page number"
                   className="w-10 bg-transparent text-center text-xs font-bold text-[#a3e635] focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                 />
-                <span className="text-xs text-neutral-500 pr-1">/ {totalPages}</span>
+                <span className="text-xs text-neutral-500 pr-1">/ {maxPages}</span>
 
                 <button
                   type="button"
-                  onClick={() => navigateToPage(pageData.pageNumber + 1)}
-                  disabled={pageData.pageNumber >= totalPages}
+                  onClick={() => navigateToPage(currentPage + 1)}
+                  disabled={currentPage >= maxPages}
                   aria-label="Next page"
                   className="p-0.5 text-neutral-400 hover:text-[#a3e635] disabled:opacity-30 disabled:hover:text-neutral-400 transition"
                 >
@@ -207,7 +210,7 @@ export default function BuilderManualPage({ pageData, totalPages, onBackToHome }
                 {pageData.chapterTitle || "BUILT IN 3 • THE BUILDER'S MANUAL"}
               </p>
               <p className="text-sm text-neutral-400 font-medium">
-                Page {pageData.pageNumber} of {totalPages}
+                Page {currentPage} of {maxPages}
               </p>
             </div>
 
@@ -219,19 +222,20 @@ export default function BuilderManualPage({ pageData, totalPages, onBackToHome }
               )}
               <button
                 type="button"
-                onClick={handleBackToHome}
+                onClick={handleGoToWebsite}
                 className="flex items-center gap-1.5 text-xs text-[#a3e635] hover:text-[#bef264] font-semibold px-3 py-1.5 rounded-lg bg-zinc-950 border border-[#a3e635]/40 transition shadow-sm cursor-pointer"
               >
                 <Home className="w-3.5 h-3.5" /> Home
               </button>
+
               <form
                 onSubmit={handlePageSubmit}
                 className="flex items-center gap-1 bg-zinc-950 border border-[#a3e635]/40 rounded-lg px-2 py-1 focus-within:border-[#a3e635] transition"
               >
                 <button
                   type="button"
-                  onClick={() => navigateToPage(pageData.pageNumber - 1)}
-                  disabled={pageData.pageNumber <= 1}
+                  onClick={() => navigateToPage(currentPage - 1)}
+                  disabled={currentPage <= 1}
                   aria-label="Previous page"
                   className="p-0.5 text-neutral-400 hover:text-[#a3e635] disabled:opacity-30 disabled:hover:text-neutral-400 transition"
                 >
@@ -242,19 +246,19 @@ export default function BuilderManualPage({ pageData, totalPages, onBackToHome }
                 <input
                   type="number"
                   min={1}
-                  max={totalPages}
+                  max={maxPages}
                   value={pageInput}
                   onChange={(e) => setPageInput(e.target.value)}
-                  onBlur={() => setPageInput(String(pageData.pageNumber || 1))}
+                  onBlur={handlePageSubmit}
                   aria-label="Page number"
                   className="w-10 bg-transparent text-center text-xs font-bold text-[#a3e635] focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                 />
-                <span className="text-xs text-neutral-500 pr-1">/ {totalPages}</span>
+                <span className="text-xs text-neutral-500 pr-1">/ {maxPages}</span>
 
                 <button
                   type="button"
-                  onClick={() => navigateToPage(pageData.pageNumber + 1)}
-                  disabled={pageData.pageNumber >= totalPages}
+                  onClick={() => navigateToPage(currentPage + 1)}
+                  disabled={currentPage >= maxPages}
                   aria-label="Next page"
                   className="p-0.5 text-neutral-400 hover:text-[#a3e635] disabled:opacity-30 disabled:hover:text-neutral-400 transition"
                 >
@@ -266,7 +270,7 @@ export default function BuilderManualPage({ pageData, totalPages, onBackToHome }
           <div className="w-full bg-zinc-900 h-1">
             <div
               className="bg-[#a3e635] h-1 transition-all duration-300"
-              style={{ width: `${(pageData.pageNumber / totalPages) * 100}%` }}
+              style={{ width: `${(currentPage / maxPages) * 100}%` }}
             />
           </div>
         </header>
@@ -444,7 +448,7 @@ export default function BuilderManualPage({ pageData, totalPages, onBackToHome }
 
               {pageData.reflectionExercise.example && (
                 <div className="bg-black border border-[#a3e635]/30 rounded-xl p-4 text-sm text-neutral-300">
-                  <strong className="text-white font-bold block mb-1 uppercase tracking-wide text-xs">
+                  <strong className="block mb-1 uppercase tracking-wide text-xs text-[#a3e635]">
                     {pageData.reflectionExercise.example.label}
                   </strong>
                   {pageData.reflectionExercise.example.text}
@@ -503,10 +507,10 @@ export default function BuilderManualPage({ pageData, totalPages, onBackToHome }
       {/* Sticky Bottom Navigation Footer */}
       <footer className="border-t border-[#a3e635]/40 bg-black/95 backdrop-blur sticky bottom-0 z-20 py-4 px-6 shadow-2xl">
         <div className="max-w-4xl mx-auto flex items-center justify-between">
-          {pageData.pageNumber > 1 ? (
+          {currentPage > 1 ? (
             <button
               type="button"
-              onClick={() => navigateToPage(pageData.pageNumber - 1)}
+              onClick={() => navigateToPage(currentPage - 1)}
               className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#a3e635]/40 hover:border-[#a3e635] text-xs font-bold uppercase tracking-wider transition bg-zinc-950 text-white cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4 text-[#a3e635]" /> Previous
@@ -515,10 +519,10 @@ export default function BuilderManualPage({ pageData, totalPages, onBackToHome }
             <div />
           )}
 
-          {pageData.pageNumber < totalPages ? (
+          {currentPage < maxPages ? (
             <button
               type="button"
-              onClick={() => navigateToPage(pageData.pageNumber + 1)}
+              onClick={() => navigateToPage(currentPage + 1)}
               className="flex items-center gap-2 px-5 py-2 rounded-lg bg-[#a3e635] text-black font-bold text-xs uppercase tracking-wider hover:bg-[#bef264] transition shadow-[0_0_20px_rgba(163,230,53,0.2)] cursor-pointer"
             >
               Next Page <ChevronRight className="w-4 h-4" />
