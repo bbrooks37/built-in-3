@@ -49,7 +49,7 @@ export default function QuoteSection() {
 
         {/* Right Brick Visual Panel (ready for bricks photo in public/bricks.jpg) */}
         <div className="lg:col-span-5">
-          <div className="relative flex aspect-[16/10] w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-[#a3e635]/40 bg-[radial-gradient(circle_at_50%_40%,#1f2618_0%,#0a0c0a_70%,#050505_100%)] p-6 text-center shadow-[inset_0_0_30px_rgba(163,230,53,0.08)]">
+          <div className="relative flex aspect-16/10 w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-[#a3e635]/40 bg-[radial-gradient(circle_at_50%_40%,#1f2618_0%,#0a0c0a_70%,#050505_100%)] p-6 text-center shadow-[inset_0_0_30px_rgba(163,230,53,0.08)]">
             <div className="relative h-16 w-16 sm:h-20 sm:w-20">
               <Image
                 src="/logos/b3.png"

@@ -1,14 +1,183 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, ChevronRight, CheckCircle2, Home } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  CheckCircle2,
+  Home,
+  Maximize2,
+  Minimize2,
+  X,
+} from "lucide-react";
 
 interface ManualPageProps {
   pageData: any;
   totalPages: number;
   onBackToHome?: () => void;
+}
+
+interface AutoExpandTextareaProps {
+  id: string;
+  value: string;
+  onChange: (val: string) => void;
+  placeholder?: string;
+  minHeightPx?: number;
+  label?: string;
+  onOpenExpanded?: () => void;
+}
+
+function AutoExpandTextarea({
+  id,
+  value,
+  onChange,
+  placeholder = "Type your reflection here...",
+  minHeightPx = 112,
+  label,
+  onOpenExpanded,
+}: AutoExpandTextareaProps) {
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+
+  const resizeToContent = useCallback(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.max(minHeightPx, el.scrollHeight)}px`;
+  }, [minHeightPx]);
+
+  useEffect(() => {
+    resizeToContent();
+  }, [value, resizeToContent]);
+
+  return (
+    <div className="space-y-2">
+      {onOpenExpanded && (
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={onOpenExpanded}
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#a3e635]/40 bg-black px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#a3e635] transition hover:border-[#a3e635] hover:bg-[#a3e635]/10 cursor-pointer"
+          >
+            <Maximize2 className="h-3 w-3" />
+            <span>Expand View</span>
+          </button>
+        </div>
+      )}
+
+      <textarea
+        ref={textareaRef}
+        id={id}
+        value={value}
+        onChange={(e) => {
+          onChange(e.target.value);
+          resizeToContent();
+        }}
+        onFocus={resizeToContent}
+        placeholder={placeholder}
+        aria-label={label}
+        style={{ minHeight: `${minHeightPx}px`, fontFamily: "Verdana, sans-serif" }}
+        className="w-full overflow-hidden rounded-xl border border-[#a3e635]/40 bg-black p-3.5 text-sm sm:text-base leading-relaxed text-neutral-100 placeholder:text-neutral-600 focus:border-[#a3e635] focus:outline-none focus:ring-1 focus:ring-[#a3e635]"
+      />
+    </div>
+  );
+}
+
+interface ExpandedEditorModalProps {
+  field: { id: string; prompt: string } | null;
+  value: string;
+  onChange: (val: string) => void;
+  onClose: () => void;
+}
+
+function ExpandedEditorModal({
+  field,
+  value,
+  onChange,
+  onClose,
+}: ExpandedEditorModalProps) {
+  const modalTextareaRef = useRef<HTMLTextAreaElement | null>(null);
+
+  useEffect(() => {
+    if (!field) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [field, onClose]);
+
+  useEffect(() => {
+    if (field && modalTextareaRef.current) {
+      modalTextareaRef.current.focus();
+      const len = modalTextareaRef.current.value.length;
+      modalTextareaRef.current.setSelectionRange(len, len);
+    }
+  }, [field]);
+
+  if (!field) return null;
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="expanded-reflection-title"
+      className="fixed inset-0 z-50 flex flex-col bg-black/95 backdrop-blur-sm p-4 sm:p-6"
+    >
+      <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col rounded-2xl border border-[#a3e635]/50 bg-zinc-950 p-4 sm:p-6 shadow-[0_0_40px_rgba(163,230,53,0.14)]">
+        <div className="flex items-start justify-between gap-4 border-b border-zinc-800 pb-4">
+          <div>
+            <p className="text-[11px] font-extrabold uppercase tracking-widest text-[#a3e635]">
+              Mobile Focus Editor
+            </p>
+            <h3
+              id="expanded-reflection-title"
+              className="mt-1 text-sm sm:text-base font-bold uppercase tracking-wide text-white"
+            >
+              {field.prompt}
+            </h3>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close expanded editor"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-zinc-700 bg-black text-neutral-300 transition hover:border-[#a3e635] hover:text-[#a3e635] cursor-pointer"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <p
+          className="mt-3 text-xs text-neutral-400"
+          style={{ fontFamily: "Verdana, sans-serif" }}
+        >
+          Tap anywhere in your entry to place the cursor and edit freely. Changes save automatically.
+        </p>
+
+        <textarea
+          ref={modalTextareaRef}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder="Type your reflection here..."
+          style={{ fontFamily: "Verdana, sans-serif" }}
+          className="mt-3 w-full flex-1 resize-none rounded-xl border border-[#a3e635]/40 bg-black p-4 text-base leading-relaxed text-neutral-100 placeholder:text-neutral-600 focus:border-[#a3e635] focus:outline-none focus:ring-1 focus:ring-[#a3e635]"
+        />
+
+        <div className="mt-4 flex items-center justify-end gap-3 pt-2">
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center gap-2 rounded-lg bg-[#a3e635] px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-black transition hover:bg-[#bef264] cursor-pointer"
+          >
+            <Minimize2 className="h-3.5 w-3.5" />
+            <span>Done Editing</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export default function BuilderManualPage({
@@ -23,6 +192,10 @@ export default function BuilderManualPage({
   const [answers, setAnswers] = useState<Record<string, any>>({});
   const [savedStatus, setSavedStatus] = useState(false);
   const [pageInput, setPageInput] = useState<string>(String(currentPage));
+  const [expandedField, setExpandedField] = useState<{
+    id: string;
+    prompt: string;
+  } | null>(null);
 
   const storageKey = `built_in_3_page_${currentPage}`;
 
@@ -43,14 +216,24 @@ export default function BuilderManualPage({
     setPageInput(String(currentPage));
   }, [currentPage]);
 
-  const handleInputChange = (fieldId: string, value: any) => {
-    const updated = { ...answers, [fieldId]: value };
-    setAnswers(updated);
-    localStorage.setItem(storageKey, JSON.stringify(updated));
+  const handleInputChange = useCallback(
+    (fieldId: string, value: any) => {
+      setAnswers((prev) => {
+        const updated = { ...prev, [fieldId]: value };
+        localStorage.setItem(storageKey, JSON.stringify(updated));
+        return updated;
+      });
 
-    setSavedStatus(true);
-    setTimeout(() => setSavedStatus(false), 1500);
-  };
+      setSavedStatus(true);
+    },
+    [storageKey]
+  );
+
+  useEffect(() => {
+    if (!savedStatus) return;
+    const timer = setTimeout(() => setSavedStatus(false), 1500);
+    return () => clearTimeout(timer);
+  }, [savedStatus]);
 
   const navigateToPage = (num: number) => {
     const clamped = Math.max(1, Math.min(maxPages, num));
@@ -330,7 +513,7 @@ export default function BuilderManualPage({
                                   value={answers[fieldId] || ""}
                                   onChange={(e) => handleInputChange(fieldId, e.target.value)}
                                   placeholder="Type here..."
-                                  className="flex-1 bg-black border border-[#a3e635]/40 rounded-lg px-3 py-1.5 text-sm text-neutral-100 focus:border-[#a3e635] focus:outline-none placeholder:text-neutral-600 font-normal"
+                                  className="flex-1 bg-black border border-[#a3e635]/40 rounded-lg px-3 py-2 text-sm text-neutral-100 focus:border-[#a3e635] focus:outline-none placeholder:text-neutral-600 font-normal"
                                 />
                               </li>
                             );
@@ -463,18 +646,24 @@ export default function BuilderManualPage({
                 </div>
               )}
 
-              <div className="space-y-4 pt-2">
+              <div className="space-y-6 pt-2">
                 {pageData.reflectionExercise.inputFields?.map((field: any) => (
-                  <div key={field.id}>
-                    <label className="block text-xs sm:text-sm font-bold text-neutral-200 mb-2 uppercase tracking-wide">
+                  <div key={field.id} className="space-y-1.5">
+                    <label
+                      htmlFor={`reflection-${field.id}`}
+                      className="block text-xs sm:text-sm font-bold text-neutral-200 uppercase tracking-wide"
+                    >
                       {field.prompt}
                     </label>
-                    <textarea
-                      rows={3}
+                    <AutoExpandTextarea
+                      id={`reflection-${field.id}`}
                       value={answers[field.id] || ""}
-                      onChange={(e) => handleInputChange(field.id, e.target.value)}
-                      placeholder="Type your reflection here..."
-                      className="w-full bg-black border border-[#a3e635]/40 rounded-xl p-3 text-sm text-neutral-100 focus:border-[#a3e635] focus:outline-none resize-none placeholder:text-neutral-600 font-normal"
+                      onChange={(val) => handleInputChange(field.id, val)}
+                      label={field.prompt}
+                      minHeightPx={120}
+                      onOpenExpanded={() =>
+                        setExpandedField({ id: field.id, prompt: field.prompt })
+                      }
                     />
                   </div>
                 ))}
@@ -511,6 +700,16 @@ export default function BuilderManualPage({
           )}
         </main>
       </div>
+
+      {/* Full-Screen / Focused Editor Modal for Mobile */}
+      <ExpandedEditorModal
+        field={expandedField}
+        value={expandedField ? answers[expandedField.id] || "" : ""}
+        onChange={(val) => {
+          if (expandedField) handleInputChange(expandedField.id, val);
+        }}
+        onClose={() => setExpandedField(null)}
+      />
 
       {/* Sticky Bottom Navigation Footer */}
       <footer className="border-t border-[#a3e635]/40 bg-black/95 backdrop-blur sticky bottom-0 z-20 py-3.5 sm:py-4 px-4 sm:px-6 shadow-2xl">
