@@ -83,35 +83,36 @@ export default function BuilderManualPage({
     return (
       <div className="min-h-screen bg-black text-neutral-100 flex flex-col justify-between selection:bg-[#a3e635] selection:text-black">
         <header className="border-b border-[#a3e635]/40 bg-black/95 backdrop-blur sticky top-0 z-10">
-          <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
-            <span className="text-xs font-bold tracking-widest text-[#a3e635] uppercase">
-              BUILT IN 3 • THE BUILDER&apos;S MANUAL
+          <div className="max-w-4xl mx-auto px-3.5 sm:px-6 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] sm:text-xs font-bold tracking-wider sm:tracking-widest text-[#a3e635] uppercase">
+              BUILT IN 3 • MANUAL
             </span>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={handleGoToWebsite}
-                className="flex items-center gap-1.5 text-xs text-[#a3e635] hover:text-[#bef264] font-semibold px-3 py-1.5 rounded-lg bg-zinc-950 border border-[#a3e635]/40 transition cursor-pointer"
+                className="flex items-center gap-1 text-[11px] sm:text-xs text-[#a3e635] hover:text-[#bef264] font-semibold px-2.5 sm:px-3 py-1.5 rounded-lg bg-zinc-950 border border-[#a3e635]/40 transition cursor-pointer shrink-0"
               >
-                <Home className="w-3.5 h-3.5" /> Home
+                <Home className="w-3.5 h-3.5 shrink-0" />
+                <span>Home</span>
               </button>
 
               <form
                 onSubmit={handlePageSubmit}
-                className="flex items-center gap-1 bg-zinc-950 border border-[#a3e635]/40 rounded-lg px-2 py-1 focus-within:border-[#a3e635] transition"
+                className="flex items-center gap-1 bg-zinc-950 border border-[#a3e635]/40 rounded-lg px-2 py-1 focus-within:border-[#a3e635] transition shrink-0 whitespace-nowrap"
               >
                 <button
                   type="button"
                   onClick={() => navigateToPage(currentPage - 1)}
                   disabled={currentPage <= 1}
                   aria-label="Previous page"
-                  className="p-0.5 text-neutral-400 hover:text-[#a3e635] disabled:opacity-30 disabled:hover:text-neutral-400 transition"
+                  className="p-0.5 text-neutral-400 hover:text-[#a3e635] disabled:opacity-30 disabled:hover:text-neutral-400 transition shrink-0"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                 </button>
 
-                <span className="text-xs text-neutral-400 pl-1">Page</span>
+                <span className="text-[11px] sm:text-xs text-neutral-400">Pg</span>
                 <input
                   type="number"
                   min={1}
@@ -120,16 +121,18 @@ export default function BuilderManualPage({
                   onChange={(e) => setPageInput(e.target.value)}
                   onBlur={handlePageSubmit}
                   aria-label="Page number"
-                  className="w-10 bg-transparent text-center text-xs font-bold text-[#a3e635] focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                  className="w-8 sm:w-9 bg-transparent text-center text-[11px] sm:text-xs font-bold text-[#a3e635] focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                 />
-                <span className="text-xs text-neutral-500 pr-1">/ {maxPages}</span>
+                <span className="text-[11px] sm:text-xs text-neutral-400 whitespace-nowrap">
+                  /{maxPages}
+                </span>
 
                 <button
                   type="button"
                   onClick={() => navigateToPage(currentPage + 1)}
                   disabled={currentPage >= maxPages}
                   aria-label="Next page"
-                  className="p-0.5 text-neutral-400 hover:text-[#a3e635] disabled:opacity-30 disabled:hover:text-neutral-400 transition"
+                  className="p-0.5 text-neutral-400 hover:text-[#a3e635] disabled:opacity-30 disabled:hover:text-neutral-400 transition shrink-0"
                 >
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>
@@ -138,57 +141,57 @@ export default function BuilderManualPage({
           </div>
         </header>
 
-        <main className="flex-1 max-w-2xl w-full mx-auto px-6 py-16 flex flex-col items-center justify-center text-center space-y-8">
+        <main className="flex-1 max-w-2xl w-full mx-auto px-5 sm:px-6 pt-8 pb-28 sm:py-16 flex flex-col items-center justify-center text-center space-y-6 sm:space-y-8">
           <p className="text-xs font-extrabold tracking-widest text-[#a3e635] uppercase">
             BUILT IN 3
           </p>
 
-          <div className="w-36 h-36 bg-zinc-950 border border-[#a3e635]/40 rounded-2xl flex items-center justify-center shadow-[0_0_30px_rgba(163,230,53,0.05)] p-4 relative overflow-hidden">
+          <div className="w-28 h-28 sm:w-36 sm:h-36 bg-zinc-950 border border-[#a3e635]/40 rounded-2xl flex items-center justify-center shadow-[0_0_30px_rgba(163,230,53,0.05)] p-4 relative overflow-hidden">
             <Image
               src="/logos/b3.png"
               alt="Built in 3 Logo"
               fill
-              sizes="144px"
+              sizes="(min-width: 640px) 144px, 112px"
               className="object-contain p-3 drop-shadow-[0_0_15px_rgba(163,230,53,0.15)]"
               priority
             />
           </div>
 
-          <div className="space-y-3">
-            <h1 className="text-4xl md:text-5xl font-black tracking-tight text-white uppercase">
+          <div className="space-y-2.5 sm:space-y-3">
+            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-white uppercase leading-tight">
               THE BUILDER&apos;S MANUAL
             </h1>
-            <p className="text-[#a3e635] font-extrabold tracking-wider text-sm uppercase">
+            <p className="text-[#a3e635] font-extrabold tracking-wider text-xs sm:text-sm uppercase">
               PART 1 | THE FOUNDATION
             </p>
-            <p className="text-xs text-neutral-300 font-bold tracking-widest uppercase pt-1">
+            <p className="text-[11px] sm:text-xs text-neutral-300 font-bold tracking-widest uppercase pt-1">
               BUILD YOUR BODY • BUILD YOUR MIND • BUILD YOUR LIFE
             </p>
           </div>
 
           <p
-            className="text-zinc-300 text-sm max-w-md leading-relaxed font-semibold"
+            className="text-zinc-300 text-xs sm:text-sm max-w-md leading-relaxed font-semibold"
             style={{ fontFamily: "Verdana, sans-serif" }}
           >
             A guided field guide for honest reflection, practical action, and lasting growth.
           </p>
 
-          <div className="pt-6 border-t border-[#a3e635]/30 w-full space-y-3">
-            <p className="text-[#a3e635] text-xs font-bold tracking-widest uppercase">
+          <div className="pt-5 border-t border-[#a3e635]/30 w-full space-y-2.5">
+            <p className="text-[#a3e635] text-[11px] sm:text-xs font-bold tracking-widest uppercase">
               FITNESS IS THE VEHICLE. CHARACTER IS THE DESTINATION.
             </p>
-            <p className="text-neutral-500 italic text-xs tracking-wider">
+            <p className="text-neutral-400 italic text-xs tracking-wider">
               BRICK BY BRICK. ■
             </p>
           </div>
         </main>
 
-        <footer className="border-t border-[#a3e635]/40 bg-black/95 backdrop-blur sticky bottom-0 z-20 py-4 px-6 shadow-2xl">
+        <footer className="border-t border-[#a3e635]/40 bg-black/95 backdrop-blur sticky bottom-0 z-20 py-3.5 sm:py-4 px-4 sm:px-6 shadow-2xl">
           <div className="max-w-4xl mx-auto flex items-center justify-end">
             <button
               type="button"
               onClick={() => navigateToPage(2)}
-              className="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#a3e635] text-black font-bold text-xs uppercase tracking-wider hover:bg-[#bef264] transition shadow-[0_0_20px_rgba(163,230,53,0.2)] cursor-pointer"
+              className="w-full sm:w-auto justify-center flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#a3e635] text-black font-bold text-xs uppercase tracking-wider hover:bg-[#bef264] transition shadow-[0_0_20px_rgba(163,230,53,0.2)] cursor-pointer"
             >
               Start Manual <ChevronRight className="w-4 h-4" />
             </button>
@@ -204,45 +207,46 @@ export default function BuilderManualPage({
       <div>
         {/* Top Progress Bar & Page Jumper Header */}
         <header className="border-b border-[#a3e635]/40 bg-black/95 backdrop-blur sticky top-0 z-10">
-          <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
-            <div>
-              <p className="text-xs font-bold tracking-widest text-[#a3e635] uppercase">
+          <div className="max-w-4xl mx-auto px-3.5 sm:px-6 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-2">
+            <div className="min-w-0">
+              <p className="text-[11px] sm:text-xs font-bold tracking-wider sm:tracking-widest text-[#a3e635] uppercase truncate">
                 {pageData.chapterTitle || "BUILT IN 3 • THE BUILDER'S MANUAL"}
               </p>
-              <p className="text-sm text-neutral-400 font-medium">
+              <p className="text-xs sm:text-sm text-neutral-400 font-medium">
                 Page {currentPage} of {maxPages}
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 shrink-0">
               {savedStatus && (
-                <span className="hidden sm:flex items-center gap-1.5 text-xs text-[#a3e635] font-semibold">
+                <span className="hidden md:flex items-center gap-1.5 text-xs text-[#a3e635] font-semibold">
                   <CheckCircle2 className="w-4 h-4" /> Saved locally
                 </span>
               )}
               <button
                 type="button"
                 onClick={handleGoToWebsite}
-                className="flex items-center gap-1.5 text-xs text-[#a3e635] hover:text-[#bef264] font-semibold px-3 py-1.5 rounded-lg bg-zinc-950 border border-[#a3e635]/40 transition shadow-sm cursor-pointer"
+                className="flex items-center gap-1 text-[11px] sm:text-xs text-[#a3e635] hover:text-[#bef264] font-semibold px-2.5 sm:px-3 py-1.5 rounded-lg bg-zinc-950 border border-[#a3e635]/40 transition shadow-sm cursor-pointer shrink-0"
               >
-                <Home className="w-3.5 h-3.5" /> Home
+                <Home className="w-3.5 h-3.5 shrink-0" />
+                <span>Home</span>
               </button>
 
               <form
                 onSubmit={handlePageSubmit}
-                className="flex items-center gap-1 bg-zinc-950 border border-[#a3e635]/40 rounded-lg px-2 py-1 focus-within:border-[#a3e635] transition"
+                className="flex items-center gap-1 bg-zinc-950 border border-[#a3e635]/40 rounded-lg px-2 py-1 focus-within:border-[#a3e635] transition shrink-0 whitespace-nowrap"
               >
                 <button
                   type="button"
                   onClick={() => navigateToPage(currentPage - 1)}
                   disabled={currentPage <= 1}
                   aria-label="Previous page"
-                  className="p-0.5 text-neutral-400 hover:text-[#a3e635] disabled:opacity-30 disabled:hover:text-neutral-400 transition"
+                  className="p-0.5 text-neutral-400 hover:text-[#a3e635] disabled:opacity-30 disabled:hover:text-neutral-400 transition shrink-0"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                 </button>
 
-                <span className="text-xs text-neutral-400 pl-1">Page</span>
+                <span className="text-[11px] sm:text-xs text-neutral-400">Pg</span>
                 <input
                   type="number"
                   min={1}
@@ -251,16 +255,18 @@ export default function BuilderManualPage({
                   onChange={(e) => setPageInput(e.target.value)}
                   onBlur={handlePageSubmit}
                   aria-label="Page number"
-                  className="w-10 bg-transparent text-center text-xs font-bold text-[#a3e635] focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                  className="w-8 sm:w-9 bg-transparent text-center text-[11px] sm:text-xs font-bold text-[#a3e635] focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                 />
-                <span className="text-xs text-neutral-500 pr-1">/ {maxPages}</span>
+                <span className="text-[11px] sm:text-xs text-neutral-400 whitespace-nowrap">
+                  /{maxPages}
+                </span>
 
                 <button
                   type="button"
                   onClick={() => navigateToPage(currentPage + 1)}
                   disabled={currentPage >= maxPages}
                   aria-label="Next page"
-                  className="p-0.5 text-neutral-400 hover:text-[#a3e635] disabled:opacity-30 disabled:hover:text-neutral-400 transition"
+                  className="p-0.5 text-neutral-400 hover:text-[#a3e635] disabled:opacity-30 disabled:hover:text-neutral-400 transition shrink-0"
                 >
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>
@@ -276,19 +282,21 @@ export default function BuilderManualPage({
         </header>
 
         {/* Main Content */}
-        <main className="max-w-4xl w-full mx-auto px-6 py-10 space-y-8 pb-20">
+        <main className="max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-7 sm:space-y-8 pb-28">
           <div>
-            <h1 className="text-3xl md:text-4xl font-black tracking-tight text-white uppercase">
+            <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white uppercase">
               {pageData.title}
             </h1>
             {pageData.subtitle && (
-              <p className="text-lg text-[#a3e635] font-bold mt-2">{pageData.subtitle}</p>
+              <p className="text-base sm:text-lg text-[#a3e635] font-bold mt-2">
+                {pageData.subtitle}
+              </p>
             )}
           </div>
 
           {/* Content Blocks (Paragraphs & Callouts) */}
           <div
-            className="space-y-4 text-neutral-200 leading-relaxed font-semibold"
+            className="space-y-4 text-sm sm:text-base text-neutral-200 leading-relaxed font-semibold"
             style={{ fontFamily: "Verdana, sans-serif" }}
           >
             {pageData.contentBlocks?.map((block: any, idx: number) => {
@@ -299,7 +307,7 @@ export default function BuilderManualPage({
                     className="border-l-4 border-[#a3e635] pl-4 py-3 my-6 bg-zinc-950/80 border-t border-r border-b border-t-[#a3e635]/20 border-r-[#a3e635]/20 border-b-[#a3e635]/20 rounded-r-lg space-y-3"
                   >
                     {block.title && (
-                      <span className="block text-[#a3e635] font-extrabold text-sm not-italic mb-1 uppercase">
+                      <span className="block text-[#a3e635] font-extrabold text-xs sm:text-sm not-italic mb-1 uppercase">
                         {block.title}
                       </span>
                     )}
@@ -314,7 +322,7 @@ export default function BuilderManualPage({
                                 key={i}
                                 className="list-none flex flex-col sm:flex-row sm:items-center gap-2 not-italic"
                               >
-                                <span className="text-neutral-200 font-semibold text-sm">
+                                <span className="text-neutral-200 font-semibold text-xs sm:text-sm">
                                   {labelPart}
                                 </span>
                                 <input
@@ -351,7 +359,7 @@ export default function BuilderManualPage({
                 <thead>
                   <tr className="border-b border-[#a3e635]/40 bg-zinc-900/80 text-xs uppercase tracking-widest font-bold text-[#a3e635]">
                     {pageData.interactiveTable.columns.map((col: any) => (
-                      <th key={col.key} className="p-4">
+                      <th key={col.key} className="p-3 sm:p-4">
                         {col.label}
                       </th>
                     ))}
@@ -363,7 +371,7 @@ export default function BuilderManualPage({
                       {pageData.interactiveTable.columns.map((col: any) => {
                         const cellKey = `table_${row.id}_${col.key}`;
                         return (
-                          <td key={col.key} className="p-3">
+                          <td key={col.key} className="p-2.5 sm:p-3">
                             {col.editable ? (
                               col.type === "checkbox" ? (
                                 <div className="flex items-center justify-center sm:justify-start h-full">
@@ -391,7 +399,7 @@ export default function BuilderManualPage({
                                 </div>
                               )
                             ) : (
-                              <span className="font-semibold text-neutral-200">
+                              <span className="text-xs sm:text-sm font-semibold text-neutral-200">
                                 {row[col.key] || row.label}
                               </span>
                             )}
@@ -414,8 +422,8 @@ export default function BuilderManualPage({
 
           {/* Reflection Exercise */}
           {pageData.reflectionExercise && (
-            <section className="border border-[#a3e635]/40 rounded-2xl p-6 md:p-8 bg-zinc-950/80 space-y-6 shadow-[0_0_30px_rgba(163,230,53,0.03)]">
-              <div className="flex items-center justify-between border-b border-zinc-900 pb-3">
+            <section className="border border-[#a3e635]/40 rounded-2xl p-5 sm:p-6 md:p-8 bg-zinc-950/80 space-y-6 shadow-[0_0_30px_rgba(163,230,53,0.03)]">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-900 pb-3">
                 <span className="text-xs font-bold tracking-widest text-[#a3e635] uppercase">
                   {pageData.reflectionExercise.header}
                 </span>
@@ -430,7 +438,7 @@ export default function BuilderManualPage({
                     {pageData.reflectionExercise.subHeader}
                   </p>
                 )}
-                <h2 className="text-xl font-bold text-white mt-1 uppercase">
+                <h2 className="text-lg sm:text-xl font-bold text-white mt-1 uppercase">
                   {pageData.reflectionExercise.question}
                 </h2>
               </div>
@@ -458,7 +466,7 @@ export default function BuilderManualPage({
               <div className="space-y-4 pt-2">
                 {pageData.reflectionExercise.inputFields?.map((field: any) => (
                   <div key={field.id}>
-                    <label className="block text-sm font-bold text-neutral-200 mb-2 uppercase tracking-wide">
+                    <label className="block text-xs sm:text-sm font-bold text-neutral-200 mb-2 uppercase tracking-wide">
                       {field.prompt}
                     </label>
                     <textarea
@@ -466,7 +474,7 @@ export default function BuilderManualPage({
                       value={answers[field.id] || ""}
                       onChange={(e) => handleInputChange(field.id, e.target.value)}
                       placeholder="Type your reflection here..."
-                      className="w-full bg-black border border-[#a3e635]/40 rounded-xl p-3 text-neutral-100 focus:border-[#a3e635] focus:outline-none resize-none placeholder:text-neutral-600 font-normal"
+                      className="w-full bg-black border border-[#a3e635]/40 rounded-xl p-3 text-sm text-neutral-100 focus:border-[#a3e635] focus:outline-none resize-none placeholder:text-neutral-600 font-normal"
                     />
                   </div>
                 ))}
@@ -486,7 +494,7 @@ export default function BuilderManualPage({
           )}
 
           {!pageData.reflectionExercise && !pageData.interactiveTable && (
-            <div className="pt-16 pb-4 flex flex-col items-center justify-center opacity-40 hover:opacity-80 transition-opacity">
+            <div className="pt-12 pb-4 flex flex-col items-center justify-center opacity-50 hover:opacity-80 transition-opacity">
               <div className="w-14 h-14 relative">
                 <Image
                   src="/logos/b3.png"
@@ -505,13 +513,13 @@ export default function BuilderManualPage({
       </div>
 
       {/* Sticky Bottom Navigation Footer */}
-      <footer className="border-t border-[#a3e635]/40 bg-black/95 backdrop-blur sticky bottom-0 z-20 py-4 px-6 shadow-2xl">
-        <div className="max-w-4xl mx-auto flex items-center justify-between">
+      <footer className="border-t border-[#a3e635]/40 bg-black/95 backdrop-blur sticky bottom-0 z-20 py-3.5 sm:py-4 px-4 sm:px-6 shadow-2xl">
+        <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
           {currentPage > 1 ? (
             <button
               type="button"
               onClick={() => navigateToPage(currentPage - 1)}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#a3e635]/40 hover:border-[#a3e635] text-xs font-bold uppercase tracking-wider transition bg-zinc-950 text-white cursor-pointer"
+              className="flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-2 rounded-lg border border-[#a3e635]/40 hover:border-[#a3e635] text-xs font-bold uppercase tracking-wider transition bg-zinc-950 text-white cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4 text-[#a3e635]" /> Previous
             </button>
@@ -523,7 +531,7 @@ export default function BuilderManualPage({
             <button
               type="button"
               onClick={() => navigateToPage(currentPage + 1)}
-              className="flex items-center gap-2 px-5 py-2 rounded-lg bg-[#a3e635] text-black font-bold text-xs uppercase tracking-wider hover:bg-[#bef264] transition shadow-[0_0_20px_rgba(163,230,53,0.2)] cursor-pointer"
+              className="flex items-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2 rounded-lg bg-[#a3e635] text-black font-bold text-xs uppercase tracking-wider hover:bg-[#bef264] transition shadow-[0_0_20px_rgba(163,230,53,0.2)] cursor-pointer"
             >
               Next Page <ChevronRight className="w-4 h-4" />
             </button>
