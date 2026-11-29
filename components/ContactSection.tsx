@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { CheckCircle2 } from 'lucide-react';
 
 const fieldClasses =
-  'w-full rounded-lg border border-[#a3e635]/40 bg-zinc-950 px-4 py-3.5 text-sm font-semibold text-neutral-100 placeholder:text-neutral-500 transition focus:border-[#a3e635] focus:outline-none focus:ring-1 focus:ring-[#a3e635]';
+  'w-full rounded-lg border border-[#a3e635]/40 bg-black/70 px-4 py-3.5 text-sm font-semibold text-neutral-100 placeholder:text-neutral-500 transition focus:border-[#a3e635] focus:outline-none focus:ring-1 focus:ring-[#a3e635]';
 
 export default function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
@@ -19,33 +19,50 @@ export default function ContactSection() {
   };
 
   return (
-    <section aria-labelledby="contact-heading" className="relative">
-      {/* Header */}
-      <header className="relative z-10 border-b border-[#a3e635]/30 pb-8">
-        <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-[#a3e635]">
-          Start a Conversation
-        </p>
+    <section
+      aria-labelledby="contact-heading"
+      className="relative overflow-hidden rounded-2xl border border-[#a3e635]/40 bg-zinc-950 shadow-[0_0_25px_rgba(163,230,53,0.08)]"
+    >
+      {/* Desktop: textured B3 photo bleeds in from the right edge */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 lg:block [mask-image:linear-gradient(to_right,transparent_0%,#000_40%)]"
+      >
+        <Image
+          src="/images/b3texture.png"
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 50vw, 0px"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />
+      </div>
 
-        <h1
-          id="contact-heading"
-          className="mt-4 text-4xl font-black uppercase leading-none tracking-tight text-white sm:text-5xl md:text-6xl"
-        >
-          Let&apos;s <span className="text-[#a3e635]">connect.</span>
-        </h1>
+      {/* Content */}
+      <div className="relative z-10 p-6 sm:p-8 md:p-10 lg:w-3/5 lg:pr-4">
+        <header>
+          <p className="text-xs font-extrabold uppercase tracking-[0.25em] text-[#a3e635]">
+            Start a Conversation
+          </p>
 
-        <p
-          className="mt-5 max-w-xl text-sm font-semibold leading-relaxed text-neutral-200 sm:text-base"
-          style={{ fontFamily: 'Verdana, sans-serif' }}
-        >
-          Questions, partnerships, collaborations, or just want to connect? Send a message.
-        </p>
-      </header>
+          <h1
+            id="contact-heading"
+            className="mt-4 text-4xl font-black uppercase leading-none tracking-tight text-white sm:text-5xl md:text-6xl"
+          >
+            Let&apos;s <span className="text-[#a3e635]">connect.</span>
+          </h1>
 
-      {/* Form + Watermark */}
-      <div className="relative mt-10 grid items-center gap-12 lg:grid-cols-12">
+          <p
+            className="mt-5 max-w-xl text-sm font-semibold leading-relaxed text-neutral-200 sm:text-base"
+            style={{ fontFamily: 'Verdana, sans-serif' }}
+          >
+            Questions, partnerships, collaborations, or just want to connect? Send a message.
+          </p>
+        </header>
+
         <form
           onSubmit={handleSubmit}
-          className="relative z-10 space-y-4 lg:col-span-7"
+          className="mt-8 space-y-4 border-t border-[#a3e635]/30 pt-8"
           style={{ fontFamily: 'Verdana, sans-serif' }}
         >
           <div>
@@ -114,19 +131,18 @@ export default function ContactSection() {
             </p>
           )}
         </form>
+      </div>
 
-        {/* Right Metallic B Emblem Backdrop */}
-        <div className="hidden lg:col-span-5 lg:flex lg:justify-center">
-          <div className="relative aspect-square w-72 opacity-85">
-            <Image
-              src="/logos/b3.png"
-              alt="Built in 3 emblem"
-              fill
-              sizes="288px"
-              className="object-contain drop-shadow-[0_0_30px_rgba(163,230,53,0.18)]"
-            />
-          </div>
-        </div>
+      {/* Mobile and tablet: textured B3 photo sits below the form */}
+      <div className="relative aspect-2/1 w-full lg:hidden">
+        <Image
+          src="/images/b3texture.png"
+          alt="Brushed metal Built in 3 emblem on dark stone"
+          fill
+          sizes="(max-width: 1023px) 100vw, 0px"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-linear-to-b from-zinc-950 via-transparent to-transparent" />
       </div>
     </section>
   );
