@@ -13,89 +13,93 @@ export default function HeroSection({
   onJoinCommunity,
 }: HeroSectionProps) {
   return (
-    <section className="relative overflow-hidden rounded-2xl border border-[#a3e635]/40 bg-black py-10 sm:py-14 md:py-20 px-5 sm:px-10 md:px-14 shadow-[0_0_35px_rgba(163,230,53,0.06)]">
-      {/* Optional dark background photo: place image in public/hero-bg.jpg and uncomment below */}
-      {/* <div
-        className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-35"
-        style={{ backgroundImage: "url('/hero-bg.jpg')" }}
-      /> */}
+    <section
+      aria-labelledby="hero-heading"
+      className="relative isolate flex min-h-136 items-center overflow-hidden rounded-2xl border border-[#a3e635]/40 bg-black shadow-[0_0_35px_rgba(163,230,53,0.06)] lg:min-h-160"
+    >
+      {/* Hero photo: full background on mobile, left half on desktop */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-[60%] lg:mask-[linear-gradient(to_right,#000_55%,transparent_100%)]">
+        <Image
+          src="/images/hero.png"
+          alt="Man looking up toward the sky in a Built in 3 hoodie"
+          fill
+          priority
+          sizes="(min-width: 1024px) 55vw, 100vw"
+          className="object-cover object-[35%_25%] opacity-45 lg:opacity-100"
+        />
+      </div>
 
-      {/* Atmospheric dark vignette + subtle lime green glow */}
-      <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-black via-black/85 to-black/60" />
-      <div className="pointer-events-none absolute -right-24 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-[#a3e635]/10 blur-3xl" />
+      {/* Fades that blend the photo into the black background */}
+      <div className="pointer-events-none absolute inset-0 bg-black/55 lg:hidden" />
+      <div className="pointer-events-none absolute inset-0 hidden bg-linear-to-r from-transparent from-35% via-black/70 via-62% to-black to-80% lg:block" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-linear-to-t from-black to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-linear-to-b from-black/70 to-transparent" />
 
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        {/* Left Column: Brand Lockup, Headlines, Copy & CTAs */}
-        <div className="lg:col-span-8 space-y-5 sm:space-y-6">
-          <div className="flex items-center sm:flex-col sm:items-start gap-3 sm:gap-2">
-            <div className="relative h-12 w-12 sm:h-14 sm:w-14 shrink-0">
-              <Image
-                src="/logos/b3.png"
-                alt="Built In 3 Emblem"
-                fill
-                sizes="56px"
-                className="object-contain drop-shadow-[0_0_12px_rgba(163,230,53,0.25)]"
-                priority
-              />
-            </div>
-            <span className="text-lg sm:text-2xl font-black tracking-[0.18em] text-white uppercase">
-              BUILT IN 3
-            </span>
+      {/* Content */}
+      <div className="relative z-10 grid w-full grid-cols-1 items-center px-5 py-12 sm:px-10 sm:py-16 lg:grid-cols-12 lg:px-14">
+        <div className="flex flex-col items-center text-center lg:col-span-7 lg:col-start-6">
+          {/* Brand lockup */}
+          <div className="relative h-20 w-20 sm:h-24 sm:w-24 lg:h-28 lg:w-28">
+            <Image
+              src="/logos/b3.png"
+              alt="Built in 3 emblem"
+              fill
+              sizes="(min-width: 1024px) 112px, 96px"
+              className="object-contain drop-shadow-[0_0_14px_rgba(163,230,53,0.25)]"
+              priority
+            />
           </div>
+          <p className="mt-2 text-xl font-black uppercase italic tracking-[0.12em] text-white sm:text-2xl lg:text-3xl">
+            Built in 3
+          </p>
 
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.05] uppercase">
-            <span className="block text-white">BUILD YOUR BODY.</span>
-            <span className="block text-[#a3e635]">BUILD YOUR MIND.</span>
-            <span className="block text-white">BUILD YOUR LIFE.</span>
+          {/* Headline */}
+          <h1
+            id="hero-heading"
+            className="mt-6 text-3xl font-black uppercase leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.4rem]"
+          >
+            <span className="block text-white">
+              Build your <span className="text-[#a3e635]">body.</span>
+            </span>
+            <span className="block text-white">
+              Build your <span className="text-[#a3e635]">mind.</span>
+            </span>
+            <span className="block text-white">
+              Build your <span className="text-[#a3e635]">life.</span>
+            </span>
           </h1>
 
-          <div
-            className="space-y-3 text-zinc-200 text-xs sm:text-sm max-w-xl leading-relaxed pt-1 font-bold tracking-wide uppercase"
+          {/* Divider + tagline */}
+          <span
+            aria-hidden="true"
+            className="mt-6 block h-0.5 w-16 rounded-full bg-[#a3e635]"
+          />
+          <p
+            className="mt-5 max-w-md text-[11px] font-bold uppercase leading-relaxed tracking-[0.28em] text-zinc-200 sm:text-xs"
             style={{ fontFamily: "Verdana, sans-serif" }}
           >
-            <p className="text-[#a3e635]">
-              FITNESS IS THE VEHICLE. CHARACTER IS THE DESTINATION.
-            </p>
-            <p className="text-zinc-200 font-semibold normal-case text-sm sm:text-base">
-              A community for people doing the work — one decision, one habit,
-              one brick at a time.
-            </p>
-          </div>
+            Fitness is the vehicle.
+            <br />
+            Character is the destination.
+          </p>
 
-          <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 pt-2">
+          {/* Calls to action */}
+          <div className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
             <button
               type="button"
               onClick={onExploreManual}
-              className="w-full sm:w-auto justify-center inline-flex items-center bg-[#a3e635] text-black text-xs font-extrabold tracking-wider uppercase px-6 py-3.5 rounded hover:bg-[#bef264] transition-colors shadow-[0_0_20px_rgba(163,230,53,0.25)] cursor-pointer"
+              className="inline-flex cursor-pointer items-center justify-center rounded bg-[#a3e635] px-6 py-3.5 text-xs font-extrabold uppercase tracking-wider text-black shadow-[0_0_20px_rgba(163,230,53,0.25)] transition-colors hover:bg-[#bef264]"
             >
-              EXPLORE THE BUILDER&apos;S MANUAL →
+              Explore the Builder&apos;s Manual →
             </button>
 
             <button
               type="button"
               onClick={onJoinCommunity}
-              className="w-full sm:w-auto justify-center inline-flex items-center border border-[#a3e635]/60 bg-zinc-950/80 text-white text-xs font-extrabold tracking-wider uppercase px-6 py-3.5 rounded hover:bg-[#a3e635]/15 hover:border-[#a3e635] transition-colors cursor-pointer"
+              className="inline-flex cursor-pointer items-center justify-center rounded border border-[#a3e635]/60 bg-zinc-950/80 px-6 py-3.5 text-xs font-extrabold uppercase tracking-wider text-white transition-colors hover:border-[#a3e635] hover:bg-[#a3e635]/15"
             >
-              JOIN THE COMMUNITY
+              Join the Community
             </button>
-          </div>
-        </div>
-
-        {/* Right Column: Accent Feature Emblem Card */}
-        <div className="lg:col-span-4 flex justify-center lg:justify-end">
-          <div className="relative w-full max-w-65 sm:max-w-xs aspect-square rounded-2xl border border-[#a3e635]/40 bg-zinc-950/90 flex flex-col items-center justify-center p-6 sm:p-8 shadow-[0_0_25px_rgba(163,230,53,0.08)]">
-            <span className="text-[11px] font-bold tracking-[0.25em] text-[#a3e635] uppercase mb-3">
-              BRICK BY BRICK
-            </span>
-            <div className="relative w-28 h-28 sm:w-36 sm:h-36">
-              <Image
-                src="/logos/b3.png"
-                alt="Built In 3 B Emblem"
-                fill
-                sizes="(min-width: 640px) 144px, 112px"
-                className="object-contain drop-shadow-[0_0_16px_rgba(163,230,53,0.2)]"
-              />
-            </div>
           </div>
         </div>
       </div>
