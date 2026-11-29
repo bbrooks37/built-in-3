@@ -10,6 +10,7 @@ import {
   Home,
   Maximize2,
   Minimize2,
+  Trash2,
   X,
 } from "lucide-react";
 
@@ -18,6 +19,68 @@ interface ManualPageProps {
   totalPages: number;
   onBackToHome?: () => void;
 }
+
+/* -------------------------------------------------------------------------- */
+/*  Clear button (two-tap confirmation to prevent accidental data loss)       */
+/* -------------------------------------------------------------------------- */
+
+interface ClearButtonProps {
+  onClear: () => void;
+  disabled?: boolean;
+  size?: "sm" | "md";
+}
+
+function ClearButton({ onClear, disabled = false, size = "sm" }: ClearButtonProps) {
+  const [confirming, setConfirming] = useState(false);
+
+  // Auto-cancel the confirmation state after 3 seconds.
+  useEffect(() => {
+    if (!confirming) return;
+    const timer = setTimeout(() => setConfirming(false), 3000);
+    return () => clearTimeout(timer);
+  }, [confirming]);
+
+  // Reset if the field becomes empty (nothing left to clear).
+  useEffect(() => {
+    if (disabled) setConfirming(false);
+  }, [disabled]);
+
+  const handleClick = () => {
+    if (disabled) return;
+    if (confirming) {
+      setConfirming(false);
+      onClear();
+    } else {
+      setConfirming(true);
+    }
+  };
+
+  const sizeClasses =
+    size === "md"
+      ? "px-4 py-2.5 text-xs gap-2 rounded-lg"
+      : "px-2.5 py-1 text-[11px] gap-1.5 rounded-md";
+
+  const stateClasses = confirming
+    ? "border-red-500 bg-red-500/15 text-red-400 hover:bg-red-500/25"
+    : "border-zinc-600 bg-black text-neutral-300 hover:border-red-400 hover:text-red-400";
+
+  return (
+    <button
+      type="button"
+      onClick={handleClick}
+      disabled={disabled}
+      aria-label={confirming ? "Confirm clear text" : "Clear text"}
+      className={`inline-flex items-center border font-bold uppercase tracking-wider transition cursor-pointer disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-zinc-600 disabled:hover:text-neutral-300 ${sizeClasses} ${stateClasses}`}
+    >
+      <Trash2 className={size === "md" ? "h-3.5 w-3.5" : "h-3 w-3"} />
+      <span>{confirming ? "Tap to Confirm" : "Clear"}</span>
+    </button>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Auto-expanding textarea                                                   */
+/* -------------------------------------------------------------------------- */
 
 interface AutoExpandTextareaProps {
   id: string;
@@ -51,10 +114,18 @@ function AutoExpandTextarea({
     resizeToContent();
   }, [value, resizeToContent]);
 
+  const handleClear = () => {
+    onChange("");
+    // The value effect above will shrink the box back to its minimum height.
+    textareaRef.current?.focus();
+  };
+
   return (
     <div className="space-y-2">
-      {onOpenExpanded && (
-        <div className="flex justify-end">
+      <div className="flex items-center justify-end gap-2">
+        <ClearButton onClear={handleClear} disabled={!value} />
+
+        {onOpenExpanded && (
           <button
             type="button"
             onClick={onOpenExpanded}
@@ -63,8 +134,8 @@ function AutoExpandTextarea({
             <Maximize2 className="h-3 w-3" />
             <span>Expand View</span>
           </button>
-        </div>
-      )}
+        )}
+      </div>
 
       <textarea
         ref={textareaRef}
@@ -83,6 +154,10 @@ function AutoExpandTextarea({
     </div>
   );
 }
+
+/* -------------------------------------------------------------------------- */
+/*  Expanded / focus editor modal                                             */
+/* -------------------------------------------------------------------------- */
 
 interface ExpandedEditorModalProps {
   field: { id: string; prompt: string } | null;
@@ -117,6 +192,11 @@ function ExpandedEditorModal({
   }, [field]);
 
   if (!field) return null;
+
+  const handleClear = () => {
+    onChange("");
+    modalTextareaRef.current?.focus();
+  };
 
   return (
     <div
@@ -165,7 +245,9 @@ function ExpandedEditorModal({
           className="mt-3 w-full flex-1 resize-none rounded-xl border border-[#a3e635]/40 bg-black p-4 text-base leading-relaxed text-neutral-100 placeholder:text-neutral-600 focus:border-[#a3e635] focus:outline-none focus:ring-1 focus:ring-[#a3e635]"
         />
 
-        <div className="mt-4 flex items-center justify-end gap-3 pt-2">
+        <div className="mt-4 flex items-center justify-between gap-3 pt-2">
+          <ClearButton onClear={handleClear} disabled={!value} size="md" />
+
           <button
             type="button"
             onClick={onClose}
@@ -179,6 +261,10 @@ function ExpandedEditorModal({
     </div>
   );
 }
+
+/* -------------------------------------------------------------------------- */
+/*  Main page component                                                       */
+/* -------------------------------------------------------------------------- */
 
 export default function BuilderManualPage({
   pageData,
@@ -264,7 +350,7 @@ export default function BuilderManualPage({
   // --- DEDICATED COVER LAYOUT FOR PAGE 1 ---
   if (currentPage === 1) {
     return (
-      <div className="min-h-screen bg-black text-neutral-100 flex flex-col justify-between selection:bg-[#a3e635] selection:text-black">
+      <div className="min-h-screen overflow-x-clip bg-black text-neutral-100 flex flex-col justify-between selection:bg-[#a3e635] selection:text-black">
         <header className="border-b border-[#a3e635]/40 bg-black/95 backdrop-blur sticky top-0 z-10">
           <div className="max-w-4xl mx-auto px-3.5 sm:px-6 py-3 sm:py-4 flex flex-wrap items-center justify-between gap-2">
             <span className="text-[11px] sm:text-xs font-bold tracking-wider sm:tracking-widest text-[#a3e635] uppercase">
@@ -386,7 +472,7 @@ export default function BuilderManualPage({
 
   // --- STANDARD WORKBOOK & INTRO PAGES (Pages 2 - 40) ---
   return (
-    <div className="min-h-screen bg-black text-neutral-100 flex flex-col justify-between selection:bg-[#a3e635] selection:text-black">
+    <div className="min-h-screen overflow-x-clip bg-black text-neutral-100 flex flex-col justify-between selection:bg-[#a3e635] selection:text-black">
       <div>
         {/* Top Progress Bar & Page Jumper Header */}
         <header className="border-b border-[#a3e635]/40 bg-black/95 backdrop-blur sticky top-0 z-10">
